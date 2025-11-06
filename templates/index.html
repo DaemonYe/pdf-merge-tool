@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF合并工具 - 免费在线合并PDF文件</title>
+    <style>
+        :root {
+            --primary-color: #21808d;
+            --primary-hover: #1d7480;
+            --bg-color: #fcfcf9;
+            --surface-color: #fffFFD;
+            --text-color: #13343b;
+            --border-color: rgba(94, 82, 64, 0.2);
+            --error-color: #c0152f;
+            --success-color: #21808d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            flex: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: -0.01em;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: #626c71;
+            font-weight: 400;
+        }
+
+        .upload-area {
+            background: var(--surface-color);
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 60px 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin-bottom: 24px;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-color);
+            background: rgba(33, 128, 141, 0.02);
+        }
+
+        .upload-area.dragover {
+            border-color: var(--primary-color);
+            background: rgba(33, 128, 141, 0.05);
+            transform: scale(1.01);
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            color: var(--primary-color);
+        }
+
+        .upload-text {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .upload-hint {
+            font-size: 14px;
+            color: #626c71;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .file-list {
+            margin-bottom: 24px;
+        }
+
+        .file-item {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .file-name {
+            font-size: 14px;
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .file-remove {
+            background: none;
+            border: none;
+            color: var(--error-color);
+            cursor: pointer;
+            font-size: 20px;
+            padding: 0 8px;
+            transition: transform 0.2s;
+        }
+
+        .file-remove:hover {
+            transform: scale(1.2);
+        }
+
+        .btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.25s ease;
+            box-shadow: 0 2px 8px rgba(33, 128, 141, 0.2);
+        }
+
+        .btn:hover:not(:disabled) {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(33, 128, 141, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+
+        .alert-error {
+            background: rgba(192, 21, 47, 0.1);
+            color: var(--error-color);
+            border: 1px solid rgba(192, 21, 47, 0.2);
+        }
+
+        .alert-success {
+            background: rgba(33, 128, 141, 0.1);
+            color: var(--success-color);
+            border: 1px solid rgba(33, 128, 141, 0.2);
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            color: #626c71;
+            font-size: 14px;
+            border-top: 1px solid var(--border-color);
+            margin-top: 48px;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-top: 32px;
+            padding: 20px;
+            background: var(--surface-color);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .feature {
+            text-align: center;
+            flex: 0 1 auto;
+        }
+
+        .feature-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .feature-title {
+            font-size: 12px;
+            font-weight: 400;
+            color: #626c71;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 3px solid rgba(33, 128, 141, 0.1);
+            border-top: 3px solid var(--primary-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 12px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 24px 16px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .upload-area {
+                padding: 40px 24px;
+            }
+
+            .features {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📄 PDF合并工具</h1>
+            <p class="subtitle">免费、快速、安全 - 在线合并多个PDF文件</p>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form id="uploadForm" method="post" enctype="multipart/form-data">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📁</div>
+                <div class="upload-text">点击选择或拖拽PDF文件到这里</div>
+                <div class="upload-hint">支持同时上传多个文件，最大50MB</div>
+                <input type="file" id="fileInput" name="pdfs" multiple accept=".pdf">
+            </div>
+
+            <div class="file-list" id="fileList"></div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <div>正在合并PDF，请稍候...</div>
+            </div>
+
+            <button type="submit" class="btn" id="submitBtn" disabled>
+                选择文件后开始合并
+            </button>
+        </form>
+
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🚀</div>
+                <div class="feature-title">极速合并</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔒</div>
+                <div class="feature-title">隐私保护</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💯</div>
+                <div class="feature-title">完全免费</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 PDF合并工具 · 文件仅在处理时临时保存，自动删除</p>
+    </footer>
+
+<script>
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInput = document.getElementById('fileInput');
+    const fileList = document.getElementById('fileList');
+    const submitBtn = document.getElementById('submitBtn');
+    const uploadForm = document.getElementById('uploadForm');
+    const loading = document.getElementById('loading');
+    let selectedFiles = [];
+
+    // 点击上传区域触发文件选择
+    uploadArea.addEventListener('click', () => fileInput.click());
+
+    // 文件选择变化
+    fileInput.addEventListener('change', (e) => {
+        handleFiles(e.target.files);
+        fileInput.value = '';
+    });
+
+    // 拖拽上传
+    uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.classList.add('dragover');
+    });
+
+    uploadArea.addEventListener('dragleave', () => {
+        uploadArea.classList.remove('dragover');
+    });
+
+    uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.classList.remove('dragover');
+        handleFiles(e.dataTransfer.files);
+    });
+
+    // 处理文件
+    function handleFiles(files) {
+        const newFiles = Array.from(files).filter(f => f.type === 'application/pdf');
+        
+        if (newFiles.length === 0) {
+            alert('请选择PDF文件！');
+            return;
+        }
+
+        newFiles.forEach(newFile => {
+            const isDuplicate = selectedFiles.some(
+                existingFile => existingFile.name === newFile.name && existingFile.size === newFile.size
+            );
+            
+            if (!isDuplicate) {
+                selectedFiles.push(newFile);
+            }
+        });
+
+        renderFileList();
+        updateSubmitButton();
+    }
+
+    // 渲染文件列表
+    function renderFileList() {
+        fileList.innerHTML = '';
+        selectedFiles.forEach((file, index) => {
+            const item = document.createElement('div');
+            item.className = 'file-item';
+            item.innerHTML = `
+                <span class="file-name">${index + 1}. ${file.name}</span>
+                <button type="button" class="file-remove" onclick="removeFile(${index})">×</button>
+            `;
+            fileList.appendChild(item);
+        });
+    }
+
+    // 更新提交按钮状态
+    function updateSubmitButton() {
+        if (selectedFiles.length === 0) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = '选择文件后开始合并';
+        } else if (selectedFiles.length === 1) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = '请至少选择2个文件';
+        } else {
+            submitBtn.disabled = false;
+            submitBtn.textContent = `合并 ${selectedFiles.length} 个PDF文件`;
+        }
+    }
+
+    // 删除文件
+    window.removeFile = function(index) {
+        selectedFiles.splice(index, 1);
+        renderFileList();
+        updateSubmitButton();
+    }
+
+    // 表单提交 - 使用AJAX方式
+    uploadForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        if (selectedFiles.length < 2) {
+            alert('请至少选择2个PDF文件进行合并！');
+            return;
+        }
+
+        // 显示加载动画
+        loading.classList.add('active');
+        submitBtn.disabled = true;
+
+        try {
+            // 构建FormData
+            const formData = new FormData();
+            selectedFiles.forEach(file => {
+                formData.append('pdfs', file);
+            });
+
+            // 发送请求
+            const response = await fetch('/', {
+                method: 'POST',
+                body: formData
+            });
+
+            if (response.ok) {
+                // 获取文件blob
+                const blob = await response.blob();
+                
+                // 创建下载链接
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = '合并后的文件.pdf';
+                document.body.appendChild(a);
+                a.click();
+                
+                // 清理
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+
+                // 重置页面状态
+                resetForm();
+                
+                // 显示成功提示
+                alert('PDF合并成功！文件已开始下载。');
+            } else {
+                alert('合并失败，请重试！');
+                loading.classList.remove('active');
+                updateSubmitButton();
+            }
+        } catch (error) {
+            console.error('错误:', error);
+            alert('合并过程中出现错误，请重试！');
+            loading.classList.remove('active');
+            updateSubmitButton();
+        }
+    });
+
+    // 重置表单状态
+    function resetForm() {
+        selectedFiles = [];
+        fileList.innerHTML = '';
+        loading.classList.remove('active');
+        updateSubmitButton();
+        fileInput.value = '';
+    }
+</script>
+
+
+</body>
+</html>
+

@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+pip-log.txt
+*.log
+*.pot
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite
+.coverage
+.tox/
+.cache/
+.mypy_cache/
+.pytest_cache/
+.env
+.env.*
+.vscode/
+
+# 虚拟环境
+venv/
+ENV/
+env/
+.venv/
+.idea/
+.DS_Store
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# OS
+Thumbs.db
+.DS_Store
+
